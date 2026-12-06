@@ -1,0 +1,19 @@
+{
+  "name": "Officina – Spazio di lavoro",
+  "short_name": "Officina",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151c19",
+  "theme_color": "#203e30",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
