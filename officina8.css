@@ -1,0 +1,50 @@
+.project-card {border-radius:18px; transition:box-shadow .16s, transform .16s}
+.project-card .cover {background:var(--cover,linear-gradient(130deg,var(--category),#18362a)); color:white}
+.project-open {position:absolute; inset:0; border-radius:inherit}
+.project-open:focus-visible {outline:3px solid var(--category); outline-offset:-3px}
+.project-card {position:relative}
+.project-card .pin-button,.project-card a.launch {position:relative;z-index:1}
+.compact-view .project-card .project-open {display:block}
+#list.compact-view .project-card {
+  display:grid; grid-template-columns:42px minmax(0,1fr) 42px; grid-auto-rows:auto;
+  min-height:66px; padding:8px 10px; align-items:center; gap:0 10px;
+}
+#list.compact-view .project-card .cover {
+  display:grid; grid-column:1; grid-row:1 / 3; width:42px; height:42px; min-height:0;
+  place-items:center; padding:0; margin:0; border-radius:10px;
+}
+#list.compact-view .cover > :first-child {display:none}
+#list.compact-view .cover svg {width:23px;height:23px}
+#list.compact-view .project-card h3 {grid-column:2;grid-row:1;margin:0;font-size:1rem}
+#list.compact-view .project-card .card-progress {grid-column:2;grid-row:2;margin:0;display:block}
+#list.compact-view .project-card .pin-button {grid-column:3;grid-row:1 / 3;padding:0;min-width:42px;font-size:1.25rem}
+#list.compact-view .project-card > :is(progress,p,.tag,.project-summary,.launch,small:not(.card-progress),button:not(.pin-button)) {display:none}
+#list:not(.compact-view) .project-open {display:none}
+#projectConnections {display:grid;gap:8px;margin-block:1rem}
+#recentProjects div {display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.artifact {padding:1rem;border-radius:14px}
+.artifact h4,.artifact h5 {margin:.3rem 0}
+.artifact-preview {overflow:auto;margin-block:.6rem}
+.artifact-preview table {border-collapse:collapse;width:100%}
+.artifact-preview th,.artifact-preview td {text-align:start;border-bottom:1px solid var(--line);padding:.45rem}
+.artifact-preview svg {width:100%; min-width:440px; display:block}
+.artifact-preview svg text {fill:currentColor;font:15px system-ui}
+.artifact-preview svg path {fill:none;stroke:currentColor;stroke-width:1.5}
+.artifact-board {display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:7px}
+.artifact-board section,.artifact fieldset {border:1px solid var(--line);border-radius:9px;padding:.6rem}
+.artifact fieldset {margin-bottom:8px}
+.artifact progress {display:block;width:100%;margin-bottom:.5rem}
+#detail .detail-tabs {position:sticky;top:0;z-index:2;background:var(--card);padding-block:5px}
+@media(min-width:950px) {
+  #list.compact-view {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #artifactsList {display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  .project-card:hover {transform:translateY(-2px);box-shadow:0 6px 16px #16332425}
+}
+#list.compact-view .project-card .cover {height:42px}
+#list.compact-view .project-card .cover > :last-child {padding:0;line-height:0}
+#list.compact-view .project-card {max-height:88px}
+#list.compact-view .project-card .pin-button {overflow:hidden;white-space:nowrap;max-width:42px}
+#list.compact-view .project-card h3 {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recoveryList {display:grid;gap:6px;padding-block:10px}
